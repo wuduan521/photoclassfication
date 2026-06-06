@@ -1,0 +1,165 @@
+╔═══════════════════════════════════════════════════════════════╗
+║         天气图像分类项目 - 快速开始指南                        ║
+╚═══════════════════════════════════════════════════════════════╝
+
+【项目状态】
+✅ 代码已完成 (11个Python脚本)
+✅ 文档已完成 (5个文档文件)
+✅ 数据已准备 (60,000张图像，已划分为训练/验证/测试集)
+
+【数据集信息】
+总计: 60,000张图像
+- 训练集: 42,000张 (70%)
+- 验证集: 9,000张 (15%)  
+- 测试集: 9,000张 (15%)
+
+类别: 6个 (完全平衡)
+- cloudy (多云)
+- haze (雾霾)
+- rainy (下雨)
+- snow (下雪)
+- sunny (晴天)
+- thunder (雷电)
+
+【三步开始】
+
+步骤1: 安装依赖
+---------------------
+pip install torch torchvision timm albumentations
+
+如果有NVIDIA GPU (推荐):
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+pip install timm albumentations
+
+如果只有CPU:
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+pip install timm albumentations
+
+步骤2: 检查环境
+---------------------
+python check_env.py
+
+步骤3: 开始训练
+---------------------
+python train.py
+
+【训练完成后】
+
+测试模型:
+python test.py
+
+推理单图:
+python inference.py --image 图片路径.jpg --visualize
+
+批量推理:
+python inference.py --image_dir 图片目录/ --output results.json
+
+【核心文件】
+
+▸ 运行脚本
+  - train.py          训练模型
+  - test.py           测试评估
+  - inference.py      推理预测
+  
+▸ 配置文件  
+  - config.py         修改这里调整参数
+  
+▸ 辅助工具
+  - check_env.py      环境检查
+  - start.py          启动检查
+  - run.py            一键运行
+  
+▸ 文档
+  - README.md         完整文档
+  - INSTALL.md        安装指南
+  - 完成报告.md       项目总结
+
+【模型配置】
+
+当前配置 (config.py):
+- 模型: EfficientNet-B3
+- 输入尺寸: 224×224
+- 批次大小: 64
+- 训练轮数: 30
+- 学习率: 1e-4
+
+【预期性能】
+
+使用默认配置:
+- 训练时间: 2-3小时 (GPU) / 30-50小时 (CPU)
+- 验证F1: 0.94-0.96
+- 测试F1: 0.93-0.95
+- 最终得分: 93-95分
+
+【显存不足?】
+
+在 config.py 中修改:
+batch_size = 32  # 从64降到32
+# 或
+batch_size = 16  # 进一步降低
+
+【追求更高分数?】
+
+1. 使用更大模型:
+   model_name = 'efficientnet_b5'
+   
+2. 增加训练轮数:
+   num_epochs = 50
+   
+3. 启用测试时增强:
+   use_tta = True
+   
+4. 模型集成:
+   训练多个不同模型，结果融合
+
+【文件位置】
+
+项目目录: d:\学业\比赛\睿抗\天气分类
+
+数据集:
+- data/train/     训练集
+- data/val/       验证集  
+- data/test/      测试集
+
+输出:
+- checkpoints/    训练的模型
+- logs/           日志和图表
+
+【技术栈】
+
+框架: PyTorch 2.0+
+模型库: timm (PyTorch Image Models)
+数据增强: albumentations
+图像处理: OpenCV
+评估: scikit-learn
+可视化: matplotlib
+
+【评分标准】
+
+最终得分 = F1分数 × 100
+
+F1分数采用宏平均 (macro average)
+即: 6个类别的F1分数取平均值
+
+【常见问题】
+
+Q: 显存不足怎么办?
+A: 降低batch_size或使用更小的模型 (efficientnet_b0)
+
+Q: 训练太慢?
+A: 使用GPU或减小batch_size/图像尺寸
+
+Q: 如何提高分数?
+A: 使用更大模型、启用TTA、模型集成
+
+Q: 可以用CPU训练吗?
+A: 可以，但会慢10-20倍，建议降低batch_size
+
+【联系方式】
+
+项目位置: d:\学业\比赛\睿抗\天气分类
+查看文档: README.md
+
+═══════════════════════════════════════════════════════════════
+准备就绪！祝训练顺利，比赛成功！🚀
+═══════════════════════════════════════════════════════════════
